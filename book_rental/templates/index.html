@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Book Rental</title>
+</head>
+<body>
+
+<h1>📚 Book Rental System</h1>
+
+<a href="/add">➕ Add Book</a>
+
+<table border="1" cellpadding="10">
+<tr>
+    <th>Title</th>
+    <th>Author</th>
+    <th>Status</th>
+    <th>Action</th>
+</tr>
+
+{% for book in books %}
+<tr>
+    <td>{{ book.title }}</td>
+    <td>{{ book.author }}</td>
+    <td>{{ book.status }}</td>
+    <td>
+        {% if book.status == "Available" %}
+            <a href="/rent/{{ book.id }}">Rent</a>
+        {% else %}
+            <a href="/return/{{ book.id }}">Return</a>
+        {% endif %}
+        | <a href="/delete/{{ book.id }}">Delete</a>
+    </td>
+</tr>
+{% endfor %}
+
+</table>
+
+</body>
+</html>
